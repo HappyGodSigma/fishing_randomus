@@ -18,6 +18,9 @@
     width: 100%;
     height: auto;
 }
+.winning-numbers-field {
+    display: none !important;
+}
 @media (max-width: 600px) {
     .local-ad-cards {
         grid-template-columns: 1fr;

@@ -436,7 +436,6 @@
 </div>
 
     <div>
-        
         <textarea id="w_nums_textarea" class="textarea is-family-monospace"  data-numbers="" onchange="set_w_nums_area()"></textarea>
 
     </div>
@@ -529,14 +528,16 @@
         const num_count_field = document.getElementById('num_count');
 
 
-        // Начальные значения для нового захода на сайт.
-        // Они задаются здесь явно, чтобы старые значения из localStorage
-        // не подменяли настройки формы при открытии главной страницы.
-        localStorage.setItem("num_from", "1");
-        localStorage.setItem("num_to", "100");
-        localStorage.setItem("num_count", "1");
-        localStorage.setItem("num_norepeat", "0");
-        localStorage.setItem("num_sort", "0");
+        // Начальные значения задаются один раз для новой вкладки.
+        // При обновлении и переходах между страницами введённые значения сохраняются.
+        if (sessionStorage.getItem('randomus_defaults_initialized') !== '1') {
+            localStorage.setItem("num_from", "1");
+            localStorage.setItem("num_to", "100");
+            localStorage.setItem("num_count", "1");
+            localStorage.setItem("num_norepeat", "0");
+            localStorage.setItem("num_sort", "0");
+            sessionStorage.setItem('randomus_defaults_initialized', '1');
+        }
 
 
         // Тектстовое поле для выиграшных номеров

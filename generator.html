@@ -464,15 +464,16 @@
         const num_norepeat_toggle = document.getElementById('num_norepeat');
         const num_sort_toggle = document.getElementById('num_sort');
 
-        // При прямом открытии генератора начинаем с базовых настроек.
-        // Параметры готовых комбинаций в адресе страницы сохраняются.
-        if (!window.location.search) {
+        // Начальные значения задаются один раз для новой вкладки.
+        // При обновлении и переходах между страницами введённые значения сохраняются.
+        if (sessionStorage.getItem('randomus_defaults_initialized') !== '1' && !window.location.search) {
             localStorage.setItem("num_from", "1");
             localStorage.setItem("num_to", "100");
             localStorage.setItem("num_count", "1");
             localStorage.setItem("num_norepeat", "0");
             localStorage.setItem("num_sort", "0");
         }
+        sessionStorage.setItem('randomus_defaults_initialized', '1');
 
         const random_num_title = document.getElementById('random_num_title');
 

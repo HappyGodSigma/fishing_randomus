@@ -25,7 +25,8 @@
 
         <script>window.yaContextCb = window.yaContextCb || []</script>
     <script src="https://yandex.ru/ads/system/context.js" async></script>
-    </head>
+    <link rel="stylesheet" href="ad-placement.css">
+</head>
 <body>
 <div class="rand-modal-cover is-hidden"></div>
 <div class="rand-modal-modal is-hidden">
@@ -279,6 +280,7 @@
                     })
                 })</script>
         </div> -->
+        <div class="local-ad-banner"><img src="ad-banner.png" alt="Реклама auto-152.ru"></div>
         <nav class="bd-links mb-5">
             <a class="bd-link" href="/simple">
     <h2 class="bd-link-name">
@@ -423,14 +425,7 @@
 </a>
 
         </nav>
-        <iframe 
-    src="ad.html" 
-    width="800" 
-    height="1500" 
-    frameborder="0" 
-    scrolling="no"
-    style="border-radius: 12px; border: none;">
-    </iframe>
+        
 
 
 
@@ -532,6 +527,16 @@
         const input_field_to = document.getElementById('num_to');
         const input_field_from = document.getElementById('num_from');
         const num_count_field = document.getElementById('num_count');
+
+
+        // Начальные значения для нового захода на сайт.
+        // Они задаются здесь явно, чтобы старые значения из localStorage
+        // не подменяли настройки формы при открытии главной страницы.
+        localStorage.setItem("num_from", "1");
+        localStorage.setItem("num_to", "100");
+        localStorage.setItem("num_count", "1");
+        localStorage.setItem("num_norepeat", "0");
+        localStorage.setItem("num_sort", "0");
 
 
         // Тектстовое поле для выиграшных номеров

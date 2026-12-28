@@ -1,0 +1,25 @@
+.local-ad-banner {
+    width: 100%;
+    margin-bottom: 24px;
+}
+.local-ad-banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.local-ad-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+}
+.local-ad-cards img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+@media (max-width: 600px) {
+    .local-ad-cards {
+        grid-template-columns: 1fr;
+    }
+}
